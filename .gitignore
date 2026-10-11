@@ -1,0 +1,62 @@
+# =============================================================================
+# Firmware .gitignore — Pico SDK (CMake) · STM32CubeIDE · ESP-IDF · macOS
+# Rule: commit what a human wrote; ignore what a tool generated.
+# =============================================================================
+
+# ---- CMake / Pico SDK build output ------------------------------------------
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+_deps/
+
+# ---- STM32CubeIDE ------------------------------------------------------------
+# Debug/ and Release/ are regenerated from .cproject (including makefiles).
+# KEEP .project, .cproject, *.launch and *.ioc — the project won't open without them.
+Debug/
+Release/
+.settings/
+.metadata/
+
+# ---- ESP-IDF (Phase 4) -------------------------------------------------------
+# Commit sdkconfig and dependencies.lock; ignore the backup and fetched deps.
+sdkconfig.old
+managed_components/
+
+# ---- Compiler / linker artifacts ---------------------------------------------
+*.o
+*.obj
+*.d
+*.su
+*.a
+*.elf
+*.axf
+*.bin
+*.hex
+*.uf2
+*.map
+*.lst
+*.list
+*.dis
+
+# ---- Patch leftovers -------------------------------------------------------
+*.orig
+*.rej
+
+# ---- Debug sessions ----------------------------------------------------------
+.gdbinit
+openocd.log
+
+# ---- Editors / language servers ----------------------------------------------
+.cache/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+.idea/
+*.swp
+*~
+
+# ---- macOS -------------------------------------------------------------------
+.DS_Store
