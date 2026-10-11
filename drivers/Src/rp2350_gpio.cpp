@@ -6,7 +6,8 @@
  *              Latches, §9.8 Processor GPIO Controls (SIO), §3.1.3 SIO GPIO Control.
  * Registers:   §9.11.1 IO_BANK0 GPIOn_CTRL, §9.11.3 PADS_BANK0 GPIOn, §3.1.11 SIO.
  *
- * You already wrote most of this in C (labs/p2-baremetal/rp2350-gpio/gpio.c).
+ * You already wrote most of this in C: examples/01-gpio/registers.c, and your
+ * first C driver is in this repo's history:  git show e755bdb:drivers/src/gpio.c
  * Port it, fix the review points, and add the pad bit constants to
  * rp2350.hpp -> namespace bits::pad.
  */

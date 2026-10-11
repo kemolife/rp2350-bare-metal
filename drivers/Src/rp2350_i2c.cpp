@@ -5,7 +5,7 @@
  * Read: §12.2.6 I2C Protocols, §12.2.7 TX FIFO Management and START, STOP and
  *       RESTART Generation, §12.2.14 IC_CLK Frequency Configuration,
  *       §12.2.17 List of Registers.
- * Your previous version: labs/p3-serial/rp2350-i2c/mpu6050_registers.c. Port
+ * Your previous version: examples/04-i2c-mpu6050/registers.c. Port
  * i2c_read_reg / i2c_write_reg and fix the review points (timeout that really
  * times out, every error returned, named bits instead of (1u << 2)).
  */

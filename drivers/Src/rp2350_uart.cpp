@@ -4,7 +4,7 @@
  *
  * Read: §12.1.2 Functional description, §12.1.3 Operation (baud rate divisor),
  *       §12.1.7 Programmer's Model, §12.1.8 List of Registers.
- * Your previous version: labs/p3-serial/rp2350-uart-spi/clear_uart.c. It already
+ * Your previous version: examples/03-uart/registers.c. It already
  * does most of init() for UART0; generalise it to both instances.
  */
 #include "rp2350_uart.hpp"

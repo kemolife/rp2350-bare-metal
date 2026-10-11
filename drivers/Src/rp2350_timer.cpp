@@ -4,7 +4,7 @@
  *
  * Read: §12.8.2 Counter, §12.8.3 Alarms, §12.8.4 Programmer's Model (read order!),
  *       §12.8.5 List of Registers. You already did the alarm part in
- *       labs/p2-baremetal/rp2350-timer-irq/isr_registers.c.
+ *       examples/02-timer-irq/registers.c.
  */
 #include "rp2350_timer.hpp"
 
