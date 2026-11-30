@@ -314,9 +314,21 @@ namespace bits {
 
 /// PADS_BANK0 GPIOn — §9.11.3, table "GPIO0 Register"
 namespace pad {
-inline constexpr std::uint32_t kIso = 1u << 8;  ///< pad isolation latch; must be cleared after reset (§9.7)
-// TODO(you): OD, IE, DRIVE[5:4], PUE, PDE, SCHMITT, SLEWFAST
+inline constexpr std::uint32_t kSlewFast   = 1u << 0;  ///< 1 = fast slew rate
+inline constexpr std::uint32_t kSchmitt    = 1u << 1;  ///< input hysteresis
+inline constexpr std::uint32_t kPde        = 1u << 2;  ///< pull-down enable
+inline constexpr std::uint32_t kPue        = 1u << 3;  ///< pull-up enable
+inline constexpr std::uint32_t kDriveShift = 4;
+inline constexpr std::uint32_t kDriveMask  = 0x3u << kDriveShift;  ///< DRIVE[5:4]: 2/4/8/12 mA
+inline constexpr std::uint32_t kIe         = 1u << 6;  ///< input buffer enable
+inline constexpr std::uint32_t kOd         = 1u << 7;  ///< output disable (overrides OE)
+inline constexpr std::uint32_t kIso        = 1u << 8;  ///< pad isolation latch; must be cleared after reset (§9.7)
 } // namespace pad
+
+/// IO_BANK0 GPIOn_CTRL — §9.11.1, table "GPIO0_CTRL Register"
+namespace io_ctrl {
+inline constexpr std::uint32_t kFuncselMask = 0x1fu;   ///< FUNCSEL[4:0]
+} // namespace io_ctrl
 
 } // namespace bits
 

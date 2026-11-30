@@ -60,3 +60,6 @@ openocd.log
 
 # ---- macOS -------------------------------------------------------------------
 .DS_Store
+
+# Personal editor config
+.zed/

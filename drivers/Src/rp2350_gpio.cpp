@@ -17,20 +17,40 @@
 
 namespace rp2350::gpio::detail {
 
-void init([[maybe_unused]] std::uint32_t pin, [[maybe_unused]] const Config& cfg) {
-    // TODO(you)
-    //   1. resets::release(IoBank0 | PadsBank0). Safe to call more than once.
-    //   2. Safe state first: SIO output disabled and output latch low
-    //      (GPIO_OE_CLR, GPIO_OUT_CLR). Why before touching the pad?
-    //   3. Pad (PADS_BANK0 GPIOn), ONE write with atomic_write_masked():
-    //        IE = 1 (input buffer on, also needed to read back an output)
-    //        OD = 0 (output enabled at the pad)
-    //        PUE / PDE from cfg.pull, DRIVE from cfg.drive,
-    //        SLEWFAST from cfg.slew, SCHMITT from cfg.schmitt
-    //   4. GPIOn_CTRL.FUNCSEL = Function::Sio (5). Leave the OVER fields at 0.
-    //   5. Clear pad ISO (§9.7) LAST: the pad keeps its old state until then.
-    //   6. If cfg.mode == Output: GPIO_OE_SET.
-    //   Logic analyzer: put CH0 on the pin and confirm there is no glitch during init.
+void init(std::uint32_t pin, const Config& cfg) {
+    namespace pad = bits::pad;
+
+    auto& sio  = at<SioRegs>(addr::kSio);
+    auto& io   = at<IoBank0Regs>(addr::kIoBank0);
+    auto& pads = at<PadsBank0Regs>(addr::kPadsBank0);
+    const std::uint32_t mask = 1u << pin;
+
+    resets::release(resets::Block::IoBank0 | resets::Block::PadsBank0);
+
+    // Safe state first: when FUNCSEL switches to SIO, the pin must not drive
+    // whatever stale value is in the SIO latch.
+    sio.gpio_oe_clr  = mask;
+    sio.gpio_out_clr = mask;
+
+    // Pad: one atomic write for all fields. OD stays 0, IE on.
+    std::uint32_t value = pad::kIe | (static_cast<std::uint32_t>(cfg.drive) << pad::kDriveShift);
+    if (cfg.pull == Pull::Up)    value |= pad::kPue;
+    if (cfg.pull == Pull::Down)  value |= pad::kPde;
+    if (cfg.slew == Slew::Fast)  value |= pad::kSlewFast;
+    if (cfg.schmitt)             value |= pad::kSchmitt;
+    atomic_write_masked(pads.gpio[pin], value,
+                        pad::kSlewFast | pad::kSchmitt | pad::kPde | pad::kPue |
+                        pad::kDriveMask | pad::kIe | pad::kOd);
+
+    // FUNCSEL = SIO; plain write also leaves OUTOVER/OEOVER/INOVER/IRQOVER at 0.
+    io.io[pin].ctrl = static_cast<std::uint32_t>(Function::Sio) & bits::io_ctrl::kFuncselMask;
+
+    // Release isolation last: the pad holds its old state until now (§9.7).
+    atomic_clear(pads.gpio[pin], pad::kIso);
+
+    if (cfg.mode == Mode::Output) {
+        sio.gpio_oe_set = mask;
+    }
 }
 
 void set_function([[maybe_unused]] std::uint32_t pin, [[maybe_unused]] Function fn,
